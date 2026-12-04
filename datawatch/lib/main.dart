@@ -300,26 +300,29 @@ Widget _featureTile(
 ) {
   return Container(
     margin: const EdgeInsets.only(bottom: 10),
-    decoration: BoxDecoration(
+    child: Material(
       color: const Color(0xFF151F30),
       borderRadius: BorderRadius.circular(14),
-    ),
-    child: ListTile(
-      leading: Icon(icon, color: const Color(0xFF16C7B5)),
-      title: Text(title),
-      subtitle: Text(
-        subtitle,
-        style: const TextStyle(
+      clipBehavior: Clip.antiAlias,
+      child: ListTile(
+        leading: Icon(
+          icon,
+          color: const Color(0xFF16C7B5),
+        ),
+        title: Text(title),
+        subtitle: Text(
+          subtitle,
+          style: const TextStyle(
+            color: Colors.white54,
+            fontSize: 12,
+          ),
+        ),
+        trailing: const Icon(
+          Icons.arrow_forward_ios,
+          size: 14,
           color: Colors.white54,
-          fontSize: 12,
         ),
       ),
-      trailing: const Icon(
-        Icons.arrow_forward_ios,
-        size: 14,
-        color: Colors.white54,
-      ),
-      onTap: () {},
     ),
   );
 }
